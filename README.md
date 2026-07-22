@@ -97,7 +97,7 @@ public/
 
 ### Deploy
 
-Hãy truy cập https://harry-bao.vercel.app/ để xem thành quả của tôi.
+Hãy truy cập [https://harrybao.is-a.dev/](https://harrybao.is-a.dev/) để tìm hiểu về tôi.
 
 Nếu bạn muốn tự mình deploy một dự án của riêng bạn:
 
@@ -204,7 +204,7 @@ public/
 
 ### Deployment
 
-Visit https://harry-bao.vercel.app/ to see the live website.
+Visit [https://harrybao.is-a.dev/](https://harrybao.is-a.dev/) to see the live website.
 
 If you want to deploy your own:
 
