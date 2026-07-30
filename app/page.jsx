@@ -164,8 +164,10 @@ const Home = () => {
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
               <div className="flex flex-col sm:flex-row gap-6 xl:mt-3">
                 <Link 
-                  href="/"
+                  href="https://drive.google.com/file/d/14FTbPPO0YgeOFrm7n3771iphTDQZVbaY/view?usp=drive_link"
                   className="px-8 py-4 bg-white text-secondary font-semibold rounded-lg hover:bg-accent transition-all text-center"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {t.home.viewResume}
                 </Link>

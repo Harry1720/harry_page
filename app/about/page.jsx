@@ -121,8 +121,8 @@ const ImageModal = ({ src, alt, onClose }) => {
 
 const getSections = (t) => [
   { id: "skills", label: t.about.sections.skills },
-  { id: "activities", label: t.about.sections.activities },
   { id: "education", label: t.about.sections.education },
+  { id: "activities", label: t.about.sections.activities },
   { id: "funfacts", label: t.about.sections.funfacts },
 ];
 

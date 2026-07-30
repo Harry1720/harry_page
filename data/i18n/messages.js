@@ -65,13 +65,13 @@ export const messages = {
       tocTitle: "Mục lục",
       sections: {
         skills: "Công nghệ và công cụ",
-        activities: "Các hoạt động",
-        education: "Con đường đi học",
+        activities: "Hoạt động & Thành tích",
+        education: "Con đường học tập",
         funfacts: "Những đam mê lạ lùng",
       },
       skillsTitle: "Công nghệ và công cụ",
       educationTitle: "Hành trình học tập",
-      activitiesTitle: "Các hoạt động",
+      activitiesTitle: "Hoạt động & Thành tích",
       funFactsTitle: `Những sự thật bạn "đã biết" & đam mê lạ lùng`,
       funFactsHintHover: "Rê chuột vào một từ khóa để biết thêm chi tiết",
       funFactsHintTap: "Chạm vào từ khóa để biết thêm chi tiết",
@@ -87,6 +87,17 @@ export const messages = {
         //   description: "Nghiên cứu mô hình mạng nơ-ron trong mô hình hóa hành vi chuyển làn và hỗ trợ quyết định cho người lái.",
         //   image: "/image/NCKH.png",
         // },
+        {
+          title: "Chứng chỉ TOEIC",
+          description: `Mình "may mắn" đạt chứng chỉ TOEIC với số điểm như hình (^^), minh chứng cho khả năng sử dụng tiếng Anh trong học tập và công việc.`,
+          image: "/image/toeic.png",
+        },
+        {
+          title: "Học bổng khuyến khích học tập",
+          description:
+            "Mình luôn nỗ lực trong học tập và đã may mắn đạt được một số học bổng Khuyến khích học tập của trường.",
+          image: "/image/scholarships.png",
+        },
         {
           title: "Top 20 vòng Ý tưởng - GDSC Vietnam Hackathon",
           company: "Google Developer Student Clubs HCMC",
@@ -169,12 +180,6 @@ export const messages = {
           description:
             "Mình phát hiện mình là người hướng nội khi còn lớp 12. Mình thường nạp năng lượng bằng cách tận hưởng không gian yên tĩnh. Ngoài ra khi làm gì mình cũng quan sát kỹ và tập trung sâu vào chi tiết.",
           image: "/image/introvert.png",
-        },
-        {
-          title: "Học bổng khuyến khích học tập",
-          description:
-            "Mình luôn nỗ lực trong học tập và đã may mắn đạt được một số học bổng Khuyến khích học tập của trường.",
-          image: "/image/scholarships.png",
         },
       ],
       wordCloudItems: [
@@ -283,20 +288,6 @@ export const messages = {
           factIndex: 5,
           size: "text-xl",
           tone: "text-cyan-100",
-          weight: "font-semibold",
-        },
-        {
-          text: "Học bổng",
-          factIndex: 6,
-          size: "text-3xl",
-          tone: "text-yellow-200",
-          weight: "font-black",
-        },
-        {
-          text: "Nỗ lực học tập",
-          factIndex: 6,
-          size: "text-xl",
-          tone: "text-orange-200",
           weight: "font-semibold",
         },
       ],
@@ -585,13 +576,13 @@ export const messages = {
       tocTitle: "Contents",
       sections: {
         skills: "Tech Stack And Tools",
-        activities: "My Activities",
+        activities: "Activities & Achievements",
         education: "Education Journey",
         funfacts: "Facts about me",
       },
       skillsTitle: "Tech Stack And Tools",
       educationTitle: "Education Journey",
-      activitiesTitle: "My Activities",
+      activitiesTitle: "Activities & Achievements",
       funFactsTitle: "Facts about me",
       funFactsHintHover: "Hover a word to reveal its story",
       funFactsHintTap: "Tap a word to reveal its story",
@@ -608,6 +599,17 @@ export const messages = {
         //     "A study on neural network models for modeling lane-changing behavior and providing decision-making support for drivers.",
         //   image: "/image/NCKH.png",
         // },
+        {
+          title: "TOEIC Certificate",
+          description: `I "luckily" achieved a TOEIC certificate with a score as shown in the picture :v, demonstrating my English proficiency in academic and professional environments.`,
+          image: "/image/toeic.png",
+        },
+        {
+          title: "Scholarships",
+          description:
+            "I always strive in my studies and have been fortunate enough to receive academic encouragement scholarships from the university.",
+          image: "/image/scholarships.png",
+        },
         {
           title: "Top 20 Idea Round of the GDSC Vietnam Hackathon",
           company: "Google Developer Student Clubs HCMC",
@@ -691,12 +693,6 @@ export const messages = {
           description:
             "I discovered I was an introvert when I was 12th grade. I usually recharge myself in a quiet environment. Plus, I tend to observe things closely and focus deeply on details in everything I do.",
           image: "/image/introvert.png",
-        },
-        {
-          title: "Scholarships",
-          description:
-            "I always strive in my studies and have been fortunate enough to receive academic encouragement scholarships from the university.",
-          image: "/image/scholarships.png",
         },
       ],
       wordCloudItems: [
@@ -805,20 +801,6 @@ export const messages = {
           factIndex: 5,
           size: "text-xl",
           tone: "text-cyan-100",
-          weight: "font-semibold",
-        },
-        {
-          text: "Scholarships",
-          factIndex: 6,
-          size: "text-3xl",
-          tone: "text-yellow-200",
-          weight: "font-black",
-        },
-        {
-          text: "Hard Work",
-          factIndex: 6,
-          size: "text-xl",
-          tone: "text-orange-200",
           weight: "font-semibold",
         },
       ],
