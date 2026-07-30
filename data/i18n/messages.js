@@ -339,6 +339,11 @@ export const messages = {
           description:
             "Hệ thống quản lý đại lý xe Vinfast trực tuyến VinFast, hỗ trợ xem xe, đặt cọc và các thao tác quản trị.",
           image: "/image/car_management.png",
+          images: [
+            "/image/car_management.png",
+            "/image/car_management_2.png",
+            "/image/car_management_3.png",            
+          ],
           github: "https://github.com/Harry1720/Car-Management",
           link: "https://harrydev-car-vf-demo.vercel.app/",
           teamSize: 5,
@@ -351,6 +356,11 @@ export const messages = {
           description:
             "Website cẩm nang du lịch Việt Nam giúp người dùng dễ dàng khám phá các điểm đến đẹp và ấn tượng, cũng như chia sẻ trải nghiệm của họ thông qua các blog.",
           image: "/image/travel.png",
+          images: [
+            "/image/travel.png",
+            "/image/travel_2.png",
+            "/image/travel_3.png",
+          ],
           github: "https://github.com/Harry1720/Vietnam-Travel-Guide",
           link: "/",
           teamSize: 5,
@@ -371,6 +381,11 @@ export const messages = {
           description:
             "Hệ thống cảnh báo thiên tai toàn diện với ba thành phần AI, Backend và Frontend; hỗ trợ theo dõi người dùng theo thời gian thực và hiển thị vị trí trên bản đồ.",
           image: "/image/disaster.png",
+          images: [
+            "/image/disaster.png",
+            "/image/disaster_2.png",
+            "/image/disaster_3.png",
+          ],
           github: "https://github.com/Harry1720/DisasterWarning",
           link: "/",
           teamSize: 6,
@@ -397,6 +412,11 @@ export const messages = {
           description:
             "Xây dựng trợ lý email thông minh dùng mô hình ngôn ngữ lớn (LLM) kết hợp với cơ chế RAG để tự động tạo bản nháp phản hồi cá nhân hóa dựa trên phong cách viết trong lịch sử email đã gửi.",
           image: "/image/mail_LLM.png",
+          images: [
+            "/image/mail_LLM.png",
+            "/image/mail_LLM_2.png",
+            "/image/mail_LLM_3.png",
+          ],
           github: "https://github.com/Harry1720/AppLLM_AutoReplyEmail_FE",
           link: "https://youtu.be/kkgnnmsziUI",
           teamSize: 2,
@@ -427,6 +447,11 @@ export const messages = {
           description:
             "Ứng dụng di động hỗ trợ người dùng quản lý lịch uống thuốc, thiết lập thông báo nhắc nhở đúng giờ, theo dõi tiến trình điều trị và lưu trữ thông tin thuốc. Hệ thống giúp hạn chế tình trạng quên thuốc, nâng cao hiệu quả điều trị và xây dựng thói quen chăm sóc sức khỏe khoa học.",
           image: "/image/medicine_reminder.png",
+          images: [
+            "/image/medicine_reminder.png",
+            "/image/medicine_reminder_2.png",
+            "/image/medicine_reminder_3.png",
+          ],
           github: "https://github.com/Harry1720/Medicine_Reminder_App",
           link: "https://drive.google.com/file/d/10zEpTHSZCtDoAnlvgzTGhCj-c7OiThGc/view?usp=drive_link",
           teamSize: 3,
@@ -447,6 +472,11 @@ export const messages = {
           description:
             "Nền tảng chia sẻ sách đa nền tảng gồm ứng dụng di động cho người dùng và trang quản trị dành cho quản trị viên. Hệ thống cho phép đăng tải, tìm kiếm, đánh giá và tương tác với sách, đồng thời tích hợp thông báo thời gian thực, quản lý báo cáo nội dung và phân quyền người dùng thông qua kiến trúc Client-Server hiện đại.",
           image: "/image/book_forum.png",
+          images: [
+            "/image/book_forum.png",
+            "/image/book_forum_2.png",
+            "/image/book_forum_3.png",
+          ],
           github: "https://github.com/Harry1720/Book_Forum",
           link: "/",
           teamSize: 5,
@@ -853,6 +883,11 @@ export const messages = {
           description:
             "This is a web-based car management system for VinFast dealerships, providing functionality for car browsing, deposits, and administration.",
           image: "/image/car_management.png",
+          images: [
+            "/image/car_management.png",
+            "/image/car_management_2.png",
+            "/image/car_management_3.png",            
+          ],
           github: "https://github.com/Harry1720/Car-Management",
           link: "https://harrydev-car-vf-demo.vercel.app/",
           teamSize: 5,
@@ -865,6 +900,11 @@ export const messages = {
           description:
             "A comprehensive Vietnam travel guide website designed to be a trusted companion for travelers, enabling them to discover destinations and share experiences through blogs.",
           image: "/image/travel.png",
+          images: [
+            "/image/travel.png",
+            "/image/travel_2.png",
+            "/image/travel_3.png",
+          ],
           github: "https://github.com/Harry1720/Vietnam-Travel-Guide",
           link: "/",
           teamSize: 5,
@@ -885,6 +925,11 @@ export const messages = {
           description:
             "A comprehensive disaster warning system designed to predict, manage, and alert users about natural hazards with real-time user tracking and map-based visualization.",
           image: "/image/disaster.png",
+          images: [
+            "/image/disaster.png",
+            "/image/disaster_2.png",
+            "/image/disaster_3.png",
+          ],
           github: "https://github.com/Harry1720/DisasterWarning",
           link: "/",
           teamSize: 6,
@@ -911,6 +956,11 @@ export const messages = {
           description:
             "A smart email assistant using Large Language Models and Retrieval-Augmented Generation to generate personalized drafts by learning from the user's sent emails.",
           image: "/image/mail_LLM.png",
+          images: [
+            "/image/mail_LLM.png",
+            "/image/mail_LLM_2.png",
+            "/image/mail_LLM_3.png",
+          ],
           github: "https://github.com/Harry1720/AppLLM_AutoReplyEmail_FE",
           link: "https://youtu.be/kkgnnmsziUI",
           teamSize: 2,
@@ -941,6 +991,11 @@ export const messages = {
           description:
             "A mobile application designed to help users manage medication schedules, receive timely reminders, track treatment progress, and store medication information. The system reduces missed doses, improves treatment adherence, and promotes healthier medication habits through an intuitive and user-friendly interface.",
           image: "/image/medicine_reminder.png",
+          images: [
+            "/image/medicine_reminder.png",
+            "/image/medicine_reminder_2.png",
+            "/image/medicine_reminder_3.png",
+          ],
           github: "https://github.com/Harry1720/Medicine_Reminder_App",
           link: "https://drive.google.com/file/d/10zEpTHSZCtDoAnlvgzTGhCj-c7OiThGc/view?usp=drive_link",
           teamSize: 3,
@@ -961,6 +1016,11 @@ export const messages = {
           description:
             "A cross-platform book sharing ecosystem consisting of a mobile application for readers and an admin dashboard for content moderation. The platform enables users to discover, review, publish, and interact with books while providing real-time notifications, reporting workflows, role-based access control, and centralized management through a modern Client-Server architecture.",
           image: "/image/book_forum.png",
+          images: [
+            "/image/book_forum.png",
+            "/image/book_forum_2.png",
+            "/image/book_forum_3.png",
+          ],
           github: "https://github.com/Harry1720/Book_Forum",
           link: "/",
           teamSize: 5,
