@@ -226,7 +226,7 @@ const ContactPage = () => {
                           </div>
                         </div>
 
-                        <div className="flex items-start gap-4">
+                        {/* <div className="flex items-start gap-4">
                           <span className="mt-1 text-accent">
                               <Phone size={26} />
                           </span>
@@ -234,7 +234,7 @@ const ContactPage = () => {
                             <p className="font-semibold text-white">{t.contact.phone}</p>
                               <p className="text-white/70 sm:text-[16px] text-[13px]">+84 349 869 243</p>
                           </div>
-                        </div>
+                        </div> */}
 
                         <div className="flex items-start gap-4">
                           <span className="mt-1 text-accent">
@@ -308,7 +308,7 @@ const ContactPage = () => {
                           <textarea
                           id="message"
                           name="message"
-                          rows={6}
+                          rows={1}
                           required
                         placeholder={t.contact.yourMessage}
                           className="w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-white/45 outline-none transition-colors focus:border-accent/80"

@@ -71,11 +71,22 @@ const normalizeCourse = (doc, fallbackId, locale) => {
   const id = Number(doc.id) || fallbackId;
   const pages = Number(doc.pages) || 0;
   const tags = getLocalizedTags(doc, locale);
+  const title = getLocalizedField(doc, "title", locale, "Untitled");
+  const altTitles = Array.from(
+    new Set(
+      [
+        getCell(doc, ["title"]),
+        getCell(doc, ["title_vi", "titleVi"]),
+        getCell(doc, ["title_en", "titleEn"]),
+      ].filter(Boolean)
+    )
+  );
 
   return {
     id,
     code: String(doc.code || id),
-    title: getLocalizedField(doc, "title", locale, "Untitled"),
+    title,
+    altTitles,
     categoryKey: String(doc.category || "Other Subjects"),
     category: getLocalizedField(doc, "category", locale, "Other Subjects"),
     format: String(doc.format || "PDF"),
@@ -98,7 +109,14 @@ export async function GET(request) {
       return NextResponse.json({ courses: [] });
     }
 
-    const courses = docs.map((doc, index) => normalizeCourse(doc, index + 1, locale));
+    const courses = docs
+      .map((doc, index) => normalizeCourse(doc, index + 1, locale))
+      .sort((a, b) =>
+        a.title.localeCompare(b.title, locale, {
+          sensitivity: "base",
+          numeric: true,
+        })
+      );
 
     return NextResponse.json({ courses, source: "mongodb", locale });
   } catch (error) {

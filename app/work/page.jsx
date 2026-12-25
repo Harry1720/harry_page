@@ -11,6 +11,8 @@ import { FaGithub } from "react-icons/fa";
 import { X, ExternalLink } from "lucide-react";
 import { useI18n } from "@/components/LanguageProvider";
 
+import LearningSites from "@/components/LearningSites";
+
 const moreProjects = "https://github.com/Harry1720?tab=repositories";
 
 const WorkPage = () => {
@@ -85,27 +87,30 @@ const WorkPage = () => {
             </motion.div>
           </div>
 
-          <div className=" space-y-3">
-            <p className="font-mono text-[13px] text-white/70 uppercase tracking-[0.1em]">
-              {t.work.subtitle}
-            </p>
+          <div className="space-y-3">
+            <div className="relative z-30 flex flex-wrap items-center justify-between gap-4 pointer-events-auto">
+              <p className="font-mono text-[13px] text-white/70 uppercase tracking-[0.1em]">
+                {t.work.subtitle}
+              </p>
+              <a
+                href={moreProjects}
+                target="_blank"
+                rel="noreferrer"
+                className="ml-auto inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-xs text-accent hover:underline sm:text-sm"
+              >
+                {t.work.viewAll}
+                <ExternalLink size={14} />
+              </a>
+            </div>
             <div className="w-full h-[1px] bg-white/40 mb-10" />
           </div>
 
-          <div className="mb-10 flex justify-end relative z-30 pointer-events-auto">
-            <a
-              href={moreProjects}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-10 w-fit items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-4 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-primary sm:h-11 sm:text-sm"
-            >
-              {t.work.viewAll}
-              <ExternalLink size={14} />
-            </a>            
-          </div>
+          <h2 className="mb-6 text-2xl font-bold text-white">
+            {t.work.featuredTitle}
+          </h2>
 
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 clear-both">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 clear-both">
             {projects.map((project, index) => (
               <button
                 key={project.id}
@@ -120,11 +125,11 @@ const WorkPage = () => {
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     loading={index < 4 ? "eager" : "lazy"}
-                    className="object-cover brightness-[0.82] transition-all duration-500 group-hover:scale-[1.05] group-hover:brightness-[0.68]"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
                 </div>
 
-                <div className="absolute inset-0 bg-linear-to-b from-black/0 via-black/35 to-black" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black via-black/70 to-transparent" />
 
                 <div className="absolute left-3 right-3 bottom-2 z-10">
                   <p className="text-white/95 text-[120px] md:text-[136px] font-extrabold leading-[1.0] tracking-[-0.06em]">
@@ -140,6 +145,7 @@ const WorkPage = () => {
               </button>
             ))}
           </div>
+          <LearningSites />
         </div>
       </motion.section>
 

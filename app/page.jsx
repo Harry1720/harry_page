@@ -12,7 +12,10 @@ import {
   FaEnvelope
 } from "react-icons/fa";
 import DateTime from "@/components/DateTime";
+import DrivePreviewModal from "@/components/DrivePreviewModal";
 import { useI18n } from "@/components/LanguageProvider";
+
+const resumeDriveId = "14FTbPPO0YgeOFrm7n3771iphTDQZVbaY";
 
 const socialLinks = [
   {
@@ -79,7 +82,28 @@ const AnimatedStatValue = ({ finalValue, generateRandom, trigger, duration = 200
 
 const Home = () => {
   const [statsTrigger, setStatsTrigger] = useState(1);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const { t, locale } = useI18n();
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const handleOpenResume = () => {
+    if (isMobile) {
+      window.open(
+        `https://drive.google.com/file/d/${resumeDriveId}/view?usp=sharing`,
+        "_blank",
+        "noreferrer"
+      );
+    } else {
+      setIsResumeOpen(true);
+    }
+  };
 
   useEffect(() => {
     document.title = `${t.page.titleHome} | Harry's Portfolio`;
@@ -163,14 +187,13 @@ const Home = () => {
 
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
               <div className="flex flex-col sm:flex-row gap-6 xl:mt-3">
-                <Link 
-                  href="https://drive.google.com/file/d/14FTbPPO0YgeOFrm7n3771iphTDQZVbaY/view?usp=drive_link"
-                  className="px-8 py-4 bg-white text-secondary font-semibold rounded-lg hover:bg-accent transition-all text-center"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={handleOpenResume}
+                  className="px-8 py-4 bg-white text-secondary font-semibold rounded-lg hover:bg-accent transition-all text-center cursor-pointer"
                 >
                   {t.home.viewResume}
-                </Link>
+                </button>
                 <Link 
                   href="/work"
                   className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:text-accent hover:border-accent transition-all text-center"
@@ -237,6 +260,19 @@ const Home = () => {
           </div>
         </div>
       </motion.section>
+
+      <DrivePreviewModal
+        doc={
+          isResumeOpen
+            ? {
+                driveId: resumeDriveId,
+                category: t.home.resumeCategory,
+                title: t.home.resumeTitle,
+              }
+            : null
+        }
+        onClose={() => setIsResumeOpen(false)}
+      />
     </>
   )
 }

@@ -141,14 +141,14 @@ const TerminalAbout = () => {
               src="/image/avatar.png"
               alt="Avatar"
               fill
-              className="object-contain object-top"
+              className="object-contain object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
 
           {/* Terminal Code (Visible on hover) */}
-          <div className="relative z-10 transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 w-full lg:w-[500px] xl:w-[600px]">
-            <div className="flex items-center border-b border-white/10 bg-white/5 px-4 py-3">
+          <div className="relative z-10 flex h-full flex-col transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 w-full lg:w-[500px] xl:w-[600px]">
+            <div className="flex shrink-0 items-center border-b border-white/10 bg-white/5 px-4 py-3">
               <div className="flex space-x-2">
                 <div className="h-3 w-3 rounded-full bg-red-500 shadow-sm" />
                 <div className="h-3 w-3 rounded-full bg-yellow-500 shadow-sm" />
@@ -159,7 +159,7 @@ const TerminalAbout = () => {
               </div>
             </div>
 
-            <div className="space-y-2 p-6 font-mono text-sm text-gray-300 md:text-[15px]">
+            <div className="flex flex-1 flex-col justify-center space-y-2 p-6 font-mono text-sm text-gray-300 md:text-[15px]">
               <p>
                 <span className="text-teal-300">const</span>{' '}
                 <span className="text-sky-300">harry_information</span>{' '}

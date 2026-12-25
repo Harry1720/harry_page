@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
             <div className="fixed z-0 w-full h-[60%] right-[50%] rounded-full blue__gradient"></div>
 
             <div className="w-full min-h-screen">
-              <div className="px-6 md:px-10 mx-auto pt-20 md:pt-8 pb-24">
+              <div className="px-6 md:px-10 mx-auto pt-8 pb-24">
                 {children}
               </div>
             </div>

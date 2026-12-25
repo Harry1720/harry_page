@@ -3,7 +3,7 @@ import React from 'react'
 
 const Logo = () => {
   return (
-    <Link href="/" className='text-[28px] font-bold'>
+    <Link href="/" className='text-[22px] font-bold leading-none tracking-tight'>
         Harry
     </Link>
   )

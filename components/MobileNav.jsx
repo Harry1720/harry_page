@@ -28,12 +28,12 @@ const MobileNav = () => {
         <div className="md:hidden">
             {/* Header with Logo and Hamburger */}
             <header className="fixed top-0 left-0 right-0 z-40 bg-secondary/95 backdrop-blur-sm border-b border-white/10">
-                <div className="container mx-auto px-6">
-                    <div className="flex items-center justify-between py-4">
+                <div className="container mx-auto px-5">
+                    <div className="flex h-13 items-center justify-between">
                         <Logo />
                         <button 
                             onClick={toggleMenu}
-                            className="text-white text-3xl hover:text-accent transition-colors"
+                            className="flex items-center justify-center text-white text-2xl hover:text-accent transition-colors"
                             aria-label="Toggle menu"
                         >
                             <RiMenu3Fill />
@@ -41,6 +41,7 @@ const MobileNav = () => {
                     </div>
                 </div>
             </header>
+            <div className="h-13" aria-hidden="true" />
 
             {/* Overlay Menu */}
             <div 

@@ -1,78 +1,127 @@
 "use client"
 import { AnimatePresence, motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import DateTime from "@/components/DateTime";
 import BackToTop from "@/components/BackToTop";
 import DesignCredit from "@/components/DesignCredit";
-import { ArrowUpRight, X, ExternalLink, FileText } from "lucide-react";
+import DrivePreviewModal from "@/components/DrivePreviewModal";
+import { CourseCard, CategoryBar } from "@/components/MaterialsUI";
+import { X, ExternalLink, Search, RotateCcw, SlidersHorizontal, ChevronDown, Check } from "lucide-react";
 import { useI18n } from "@/components/LanguageProvider";
 
-const fullMaterialsUrl = "https://github.com/Harry1720/Courses_Material";
+const fullMaterialsUrl = "https://harrybao-kho-tai-lieu.vercel.app/";
 
-// ─── Row item ──────────────────────────────────────────────────────────────────
-const CourseRow = ({ course, index, onOpen }) => (
-  <motion.div
-    layout
-    initial={{ opacity: 0, y: 16 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, x: -20 }}
-    transition={{ duration: 0.28, delay: index * 0.04, ease: "easeOut" }}
-    whileHover={{ x: 8 }}
-    onClick={() => onOpen(course)}
-    className="group relative flex flex-col md:flex-row md:items-center justify-between border-b border-white/10 py-5 sm:py-6 px-4 sm:px-6 transition-colors hover:bg-white/5 cursor-pointer"
-  >
-    {/* Left cluster */}
-    <div className="flex items-center gap-5 sm:gap-8 min-w-0">
-      <span className="font-mono text-accent/50 text-sm shrink-0 hidden md:inline-block">
-        {(index + 1).toString().padStart(2, "0")}
-      </span>
-      <div className="min-w-0">
-        <h3 className="text-lg sm:text-2xl md:text-[28px] font-bold text-white/85 group-hover:text-accent transition-colors duration-300">
-          {course.title}
-        </h3>
-        <div className="flex items-center gap-3 mt-2 text-xs sm:text-sm text-white/50 font-mono">
-          <span className="flex items-center gap-1.5">
-            <FileText size={14} />
-            {course.format}
-          </span>
-          <span aria-hidden="true">•</span>
-          <span>{course.pages} {course.pageLabel}</span>
-        </div>
-      </div>
-    </div>
+const FilterSelect = ({ value, onChange, label, options, icon: Icon }) => {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+  const changed = value !== "All" && value !== "default";
+  const selectedOption = options.find(([optionValue]) => optionValue === value) || options[0];
 
-    {/* Right cluster */}
-    <div className="flex items-center gap-3 sm:gap-5 mt-4 md:mt-0 ml-0 md:ml-4 shrink-0">
-      <span className="hidden lg:inline-block px-3 py-1 rounded-full border border-white/20 text-xs text-white/60 font-mono">
-        {course.category}
-      </span>
-      <div className="hidden md:flex items-center gap-2">
-        {course.tags.map((tag) => (
-          <span
-            key={tag}
-            className="px-3 py-1 rounded-md border border-transparent text-xs font-mono text-white/55 bg-white/5 group-hover:border-accent/30 transition-colors"
+  useEffect(() => {
+    if (!open) return;
+
+    const handleClickOutside = (event) => {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative shrink-0">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className={`inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg border px-2.5 font-mono text-xs transition-colors focus-visible:outline focus-visible:outline-accent sm:text-sm ${
+          open
+            ? "border-accent/40 bg-white/10 text-white"
+            : changed
+              ? "border-accent/30 bg-accent/10 text-accent"
+              : "border-transparent text-white/65 hover:bg-white/5 hover:text-white"
+        }`}
+      >
+        {Icon && <Icon size={14} className="shrink-0" />}
+        <span>{selectedOption?.[1]}</span>
+        <ChevronDown
+          size={14}
+          className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            aria-label={label}
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="absolute left-0 sm:left-auto sm:right-0 top-full z-50 mt-2 min-w-[210px] overflow-hidden rounded-xl bg-primary/45 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl"
           >
-            {tag}
-          </span>
-        ))}
-      </div>
-      <span className="hidden xl:inline-block font-mono text-sm text-white/35">
-        {course.year}
-      </span>
-      {/* Arrow – reveals on hover */}
-      <div className="opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 hidden md:block">
-        <ArrowUpRight className="text-accent" size={22} />
-      </div>
+            {options.map(([optionValue, text]) => {
+              const isSelected = optionValue === value;
+              return (
+                <li key={optionValue} role="option" aria-selected={isSelected}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(optionValue);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left font-mono text-xs transition-colors sm:text-sm ${
+                      isSelected
+                        ? "bg-accent/15 font-semibold text-accent"
+                        : "text-white/75 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    <span className="whitespace-nowrap">{text}</span>
+                    {isSelected && <Check size={14} className="shrink-0 text-accent" />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
-  </motion.div>
-);
+  );
+};
 
-// ─── Page ──────────────────────────────────────────────────────────────────────
+const normalizeText = (value) =>
+  String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .trim();
+
 const CoursesPage = () => {
   const { t, locale } = useI18n();
   const [activeDoc, setActiveDoc] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedYear, setSelectedYear] = useState("All");
+  const [selectedLanguage, setSelectedLanguage] = useState("All");
+  const [sortBy, setSortBy] = useState("default");
   const [courses, setCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -129,36 +178,114 @@ const CoursesPage = () => {
     }
   };
 
-  const filteredCourses = courses.filter(
-    (item) =>
-      activeCategory === "All" ||
-      item.categoryKey === activeCategory ||
-      item.category === activeCategory
-  );
-
-  const categoryOptions = [
-    { value: "All", label: t.materials.all },
-    ...Array.from(
+  const categoryOptions = useMemo(() => {
+    const sortedCategories = Array.from(
       new Map(
         courses
           .filter((item) => item.categoryKey || item.category)
           .map((item) => [item.categoryKey || item.category, item.category || item.categoryKey])
       ),
       ([value, label]) => ({ value, label })
-    ),
-  ];
+    ).sort((a, b) => a.label.localeCompare(b.label, locale));
+
+    return [{ value: "All", label: t.materials.all }, ...sortedCategories];
+  }, [courses, locale, t.materials.all]);
+
+  const yearOptions = useMemo(
+    () =>
+      Array.from(
+        new Set(courses.map((item) => String(item.year || "").trim()).filter(Boolean))
+      ).sort((a, b) => Number(b) - Number(a)),
+    [courses]
+  );
 
   useEffect(() => {
-    const hasActiveCategory = categoryOptions.some((option) => option.value === activeCategory);
-
-    if (!hasActiveCategory) {
+    if (!categoryOptions.some((option) => option.value === activeCategory)) {
       setActiveCategory("All");
     }
   }, [activeCategory, categoryOptions]);
 
+  const filteredCourses = useMemo(() => {
+    const normalizedQuery = normalizeText(searchQuery);
+
+    const matched = courses.filter((item) => {
+      const matchesCategory =
+        activeCategory === "All" ||
+        item.categoryKey === activeCategory ||
+        item.category === activeCategory;
+
+      if (!matchesCategory) return false;
+
+      if (selectedYear !== "All" && String(item.year) !== selectedYear) {
+        return false;
+      }
+
+      if (selectedLanguage !== "All") {
+        const normalizedTags = (item.tags || []).map((tag) => normalizeText(tag));
+        const hasVi = normalizedTags.some((tag) => tag === "tieng viet" || tag === "vietnamese");
+        const hasEn = normalizedTags.some((tag) => tag === "tieng anh" || tag === "english");
+
+        if (selectedLanguage === "vi" && !hasVi) return false;
+        if (selectedLanguage === "en" && !hasEn) return false;
+      }
+
+      if (!normalizedQuery) return true;
+
+      const haystack = normalizeText(
+        [
+          item.title,
+          ...(item.altTitles || []),
+          item.category,
+          item.year,
+          item.code,
+          ...(item.tags || []),
+        ].join(" ")
+      );
+      return haystack.includes(normalizedQuery);
+    });
+
+    const compareByTitle = (a, b) =>
+      String(a.title || "").localeCompare(String(b.title || ""), locale, {
+        sensitivity: "base",
+        numeric: true,
+      });
+
+    if (sortBy === "newest") {
+      return [...matched].sort(
+        (a, b) => Number(b.year || 0) - Number(a.year || 0) || compareByTitle(a, b)
+      );
+    }
+    if (sortBy === "pagesDesc") {
+      return [...matched].sort(
+        (a, b) => Number(b.pages || 0) - Number(a.pages || 0) || compareByTitle(a, b)
+      );
+    }
+    if (sortBy === "titleDesc") {
+      return [...matched].sort((a, b) => compareByTitle(b, a));
+    }
+
+    return [...matched].sort(compareByTitle);
+  }, [activeCategory, courses, locale, searchQuery, selectedLanguage, selectedYear, sortBy]);
+
+  const hasActiveFilters =
+    activeCategory !== "All" ||
+    searchQuery.trim() !== "" ||
+    selectedYear !== "All" ||
+    selectedLanguage !== "All" ||
+    sortBy !== "default";
+
+  const resetAllFilters = () => {
+    setActiveCategory("All");
+    setSearchQuery("");
+    setSelectedYear("All");
+    setSelectedLanguage("All");
+    setSortBy("default");
+  };
+
   const filteredCoursesWithLabels = filteredCourses.map((course) => ({
     ...course,
     category: course.category || course.categoryKey,
+    tags: [...(course.tags || [])].sort((a, b) => a.localeCompare(b, locale)),
     pageLabel: t.materials.pages,
   }));
 
@@ -169,14 +296,11 @@ const CoursesPage = () => {
 
       <motion.section
         initial={{ opacity: 0 }}
-        animate={{
-          opacity: 1,
-          transition: { delay: 0.8, duration: 0.4, ease: "easeIn" },
-        }}
+        animate={{ opacity: 1, transition: { delay: 0.8, duration: 0.4, ease: "easeIn" } }}
         className="min-h-screen py-24"
       >
         <div className="container mx-auto w-full">
-          {/* ── Scrolling marquee header ── */}
+          {/* Marquee header */}
           <div className="relative overflow-hidden -mt-20 pointer-events-none select-none">
             <motion.div
               className="flex whitespace-nowrap"
@@ -186,12 +310,12 @@ const CoursesPage = () => {
               {[...Array(8)].map((_, i) => (
                 <div key={i} className="flex items-center shrink-0">
                   <h2
-                    className="text-[66px] sm:text-[96px] md:text-[120px] font-extrabold uppercase text-amber-50/50 select-none pr-8"
+                    className="text-[66px] sm:text-[96px] md:text-[120px] font-extrabold uppercase text-amber-50/50 pr-8"
                     style={{ WebkitTextStroke: "2px rgba(255,255,255,0.6)" }}
                   >
                     {t.materials.marquee}
                   </h2>
-                  <span className="text-[66px] sm:text-[96px] md:text-[120px] font-extrabold uppercase text-amber-50/30 select-none pr-8 shrink-0">
+                  <span className="text-[66px] sm:text-[96px] md:text-[120px] font-extrabold text-amber-50/30 pr-8 shrink-0">
                     .
                   </span>
                 </div>
@@ -199,140 +323,127 @@ const CoursesPage = () => {
             </motion.div>
           </div>
 
-          {/* ── Sub-heading ── */}
-          <div className="space-y-3">
-            <p className="font-mono text-[13px] text-white/70 uppercase tracking-widest">
-              {t.materials.subtitle}
-            </p>
-            <div className="w-full h-px bg-white/40 mb-8" />
-          </div>
+          <p className="font-mono text-[13px] text-white/70 uppercase tracking-widest">
+            {t.materials.subtitle}
+          </p>
+          <div className="mt-3 mb-8 h-px w-full bg-white/40" />
 
-          {/* ── Controls / Filter tabs ── */}
-          <div className="relative z-20 mb-10 ">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap gap-3 sm:gap-4">
-                {categoryOptions.map((option) => {
-                  const isActive = activeCategory === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => setActiveCategory(option.value)}
-                      className={`px-4 py-2 rounded-full font-mono text-xs sm:text-sm transition-all duration-300 ${
-                        isActive
-                          ? "bg-accent text-primary font-bold shadow-[0_0_15px_rgba(64,196,184,0.3)]"
-                          : "border border-white/20 text-white/60 hover:border-accent hover:text-white"
-                      }`}
-                    >
-                      {option.label || option.value}
-                    </button>
-                  );
-                })}
+          {/* Search & filters */}
+          <div className="relative z-20 space-y-4 border-b border-white/10 pb-4">
+            <div>
+              <div className="relative">
+                <Search size={20} className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-accent" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.materials.searchPlaceholder}
+                  aria-label={t.materials.searchPlaceholder}
+                  className="h-11 w-full border rounded-2xl border-accent/25 pl-14 pr-12 font-mono text-sm text-white placeholder:text-white/55 focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none sm:text-sm"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label={t.materials.clearSearch}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/50 hover:bg-white/10 hover:text-white"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
               </div>
 
+            </div>
+
+            <CategoryBar
+              options={categoryOptions}
+              courses={courses}
+              active={activeCategory}
+              onChange={setActiveCategory}
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-4 font-mono text-xs text-white/50 sm:text-sm">
+                {!isLoading && !loadError && (
+                  <span>
+                    {t.materials.resultsCount}{" "}
+                    <span className="font-semibold text-accent">{filteredCourses.length}</span> / {courses.length}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="mr-2 inline-flex items-center gap-1.5 font-mono text-xs text-white/45 hover:text-accent/75 sm:text-sm"
+                >
+                  <RotateCcw size={13} />
+                  {t.materials.resetFilters}
+                </button>
+              )}
+              <FilterSelect
+                label={t.materials.allYears}
+                value={selectedYear}
+                onChange={setSelectedYear}
+                options={[["All", t.materials.allYears], ...yearOptions.map((y) => [y, y])]}
+              />
+              <FilterSelect
+                label={t.materials.allLanguages}
+                value={selectedLanguage}
+                onChange={setSelectedLanguage}
+                options={[
+                  ["All", t.materials.allLanguages],
+                  ["vi", t.materials.languageVi],
+                  ["en", t.materials.languageEn],
+                ]}
+              />
+              <FilterSelect
+                icon={SlidersHorizontal}
+                label={t.materials.sortDefault}
+                value={sortBy}
+                onChange={setSortBy}
+                options={[
+                  ["default", t.materials.sortDefault],
+                  ["newest", t.materials.sortNewest],
+                  ["pagesDesc", t.materials.sortPagesDesc],
+                  ["titleDesc", t.materials.sortTitleDesc],
+                ]}
+              />
               <a
                 href={fullMaterialsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-4 py-2 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-primary sm:text-sm"
+                className="ml-3 inline-flex items-center gap-2 whitespace-nowrap border-l border-white/15 pl-4 font-mono text-xs text-accent hover:underline sm:text-sm"
               >
                 {t.materials.viewFull}
                 <ExternalLink size={14} />
               </a>
+              </div>
             </div>
           </div>
 
-          {/* ── Archive list ── */}
-          <div className="w-full border-t border-white/10">
-            {isLoading && (
-              <div className="px-4 sm:px-6 py-8 text-white/60 font-mono text-sm">
-                {t.materials.loading}
-              </div>
-            )}
+          {/* Document shelf */}
+          {isLoading && <p className="px-4 py-8 font-mono text-sm text-white/60">{t.materials.loading}</p>}
+          {!isLoading && loadError && <p className="px-4 py-8 font-mono text-sm text-red-300">{loadError}</p>}
+          {!isLoading && !loadError && filteredCourses.length === 0 && (
+            <p className="px-4 py-10 font-mono text-sm text-white/60">
+              {hasActiveFilters ? t.materials.noResults : t.materials.empty}
+            </p>
+          )}
 
-            {!isLoading && loadError && (
-              <div className="px-4 sm:px-6 py-8 text-red-300 font-mono text-sm">
-                {loadError}
-              </div>
-            )}
-
-            {!isLoading && !loadError && filteredCourses.length === 0 && (
-              <div className="px-4 sm:px-6 py-8 text-white/60 font-mono text-sm">
-                {t.materials.empty}
-              </div>
-            )}
-
+          <div className="grid grid-cols-1 gap-4 pt-6 pb-24 md:grid-cols-2 2xl:grid-cols-3">
             <AnimatePresence mode="popLayout">
-              {filteredCoursesWithLabels.map((course, i) => (
-                <CourseRow
-                  key={course.id}
-                  course={course}
-                  index={i}
-                  onOpen={handleOpen}
-                />
+              {filteredCoursesWithLabels.map((course) => (
+                <CourseCard key={course.id} course={course} onOpen={handleOpen} />
               ))}
             </AnimatePresence>
           </div>
         </div>
       </motion.section>
 
-      {/* ── Document modal (desktop only) ── */}
-      <AnimatePresence>
-        {activeDoc && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-70 bg-black/75 backdrop-blur-sm px-4 py-6 flex items-center justify-center"
-            onClick={() => setActiveDoc(null)}
-          >
-            <motion.div
-              initial={{ y: 24, opacity: 0, scale: 0.97 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 24, opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.24 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl h-[88vh] rounded-2xl border border-white/15 overflow-hidden bg-secondary flex flex-col"
-            >
-              {/* Modal header bar */}
-              <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 shrink-0">
-                <div>
-                  <p className="font-mono text-accent/70 text-xs">{activeDoc.category}</p>
-                  <h3 className="text-white font-semibold text-base leading-snug">{activeDoc.title}</h3>
-                </div>
-                <div className="flex items-center gap-3">
-                  <a
-                    href={`https://drive.google.com/file/d/${activeDoc.driveId}/view?usp=sharing`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 text-white/70 hover:text-accent hover:border-accent/50 transition-colors text-sm font-mono"
-                    title={t.materials.openGoogleDriveTitle}
-                  >
-                    <ExternalLink size={14} />
-                    <span className="hidden sm:inline">{t.materials.openInDrive}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setActiveDoc(null)}
-                    className="w-9 h-9 rounded-full border border-white/20 bg-white/5 text-white flex items-center justify-center hover:bg-white/15 transition-colors"
-                    aria-label={t.materials.closeViewer}
-                  >
-                    <X size={17} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Iframe viewer */}
-              <iframe
-                src={`https://drive.google.com/file/d/${activeDoc.driveId}/preview`}
-                className="w-full flex-1"
-                allow="autoplay"
-                title={activeDoc.title}
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Document modal (desktop only) */}
+      <DrivePreviewModal doc={activeDoc} onClose={() => setActiveDoc(null)} />
 
       <DesignCredit />
     </>
