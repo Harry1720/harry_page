@@ -363,7 +363,7 @@ const CoursesPage = () => {
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-4 font-mono text-xs text-white/50 sm:text-sm">
+              <div className="flex w-full items-center justify-end gap-4 font-mono text-xs text-white/50 sm:text-sm lg:w-auto lg:justify-start">
                 {!isLoading && !loadError && (
                   <span>
                     {t.materials.resultsCount}{" "}
